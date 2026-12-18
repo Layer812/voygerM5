@@ -1,8 +1,9 @@
-// STAR VOYAGER R16F8 / M5Stack StopWatch ESP32-S3 / M5 0.3.0, OTA0 boot layout
+// voygerM5 / M5Stack StopWatch ESP32-S3 / pinned M5 0.3.0; runtime APP slot is verified by the flash guard.
 // JPL-approximate planet positions, Newtonian gravity + relativistic speed cap,
-// 6-axis IMU relative attitude, edge-touch throttle, texture mapped bodies,
+// touch RCS attitude, edge-touch throttle, texture-mapped bodies,
 // atmospheric entry reset, and fictional warp jump.
-// NASA Earth/Moon maps optional via GET_REAL_TEXTURES.cmd; placeholders otherwise.
+// Embedded planet RGB565 and tutorial JPEG assets live in firmware/include/.
+// Their original-source and redistribution audit is tracked in voyger.txt.
 #include <M5Unified.h>
 #include <M5GFX.h>
 #include <cmath>
