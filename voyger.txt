@@ -1,0 +1,336 @@
+voygerM5 LIVE DEVELOPMENT HANDOFF / ROADMAP
+Revision: R1.0
+Recorded: 2026-12-18 JST
+Repository: https://github.com/Layer812/voygerM5
+Default branch: main
+Companion policy: rule.txt
+Complete repository inventory: SOURCE_MANIFEST.txt (generated independently)
+Public project: https://burner.m5stack.com/PS3FNX
+This is a PUBLIC Git repository. This file is for development tools and
+contains technical implementation details, including hidden game mechanics.
+The public README must NOT link to the hidden-feature description.
+
+===============================================================================
+A. PROJECT GOAL / SCOPE
+===============================================================================
+App name: voygerM5 (intentional spelling, not voyagerM5).
+Target: M5Stack StopWatch ESP32-S3R8, round AMOLED 468x468 class display.
+Core gameplay: 3D-style spaceflight from an Earth vicinity starting point,
+touch-driven manual orientation and FWD/REV engine, solar-system gravitational
+navigation, visible celestial bodies and Voyager 1 / Voyager 2, and fictional
+warp travel. A little bilingual sci-fi story accompanies the app.
+
+The app is a game/visualization, not a physically certified space-navigation
+system. Its JPL planetary elements are simplified, Moon/spacecraft models are
+approximations, and warp/alien propulsion are fictional.
+
+The original story is STORY.ja.md and STORY.md. Earth-built voygerM5 uses an
+early antimatter annihilation engine; the alien-installed ring propulsion is
+suspected to use a form of antimatter unknown to humanity. The twist at the
+end must remain absent from the public README.
+
+===============================================================================
+B. VERIFIED STATE / EVIDENCE (DO NOT OVERSTATE)
+===============================================================================
+[CONFIRMED SOURCE] The complete current source files for the present firmware
+and the assets required by that source are tracked in the main branch. The
+recursive Git tree was audited on 2026-12-18. C++, headers, generated LUT,
+embedded RGB565 textures, four embedded tutorial JPEGs, board manifest,
+PlatformIO config, partition CSV, CMD/Python flash tooling and host test
+sources are present. See SOURCE_MANIFEST.txt for exact paths/blob SHAs.
+Do not use the historical R16 FIX8 ZIP as the latest source snapshot.
+
+[CONFIRMED HARDWARE REPORT] 2026-11-19: user ran Windows PlatformIO successfully:
+esptool produced an ESP32-S3 firmware.bin; a logged build used RAM 70,760 bytes
+(21.6% of 327,680), Flash 2,359,413 bytes (45.6% of 5,177,344 in the older
+maximum-size config). These numbers are historical, not a claim that the latest
+head was rebuilt in December.
+
+[CONFIRMED PARTITION READ] COM16 device reported the real partition table:
+  ota_0: type=app/subtype=0x10, offset=0x20000, size=0x300000 (3 MiB)
+  ota_1: absent
+  storage: type=data/subtype=0x81, offset=0x320000, size=0xAE0000
+  otadata: offset=0xD000, size=0x2000
+The old two-slot assumption aborted without writing; then build/guard sources
+were changed to fit the live one-slot layout.
+
+[CONFIRMED USER HARDWARE REPORT] After that fix the user stated "起動しました！"
+on a physical StopWatch. They supplied an actual photo of two devices showing
+the tutorial screen and the Earth/flight HUD. The user also reported an intent
+to flash another device on COM13, but the successful COM13 write log/partition
+type was NOT provided. Do not claim a specific COM13 layout or successful
+flash based only on a port number.
+
+[PUBLIC RELEASE] User supplied official M5Stack WebBurner sharing URL:
+https://burner.m5stack.com/PS3FNX
+The Japanese and English README link there. The online package binary,
+version, timestamp, and device write log have NOT been independently inspected
+from this handoff. No inference that WebBurner equals the latest Git main.
+
+[SOURCE-LEVEL IMPLEMENTED, NOT FULLY HARDWARE VALIDATED] Warp selection,
+normal 2.4s visual FX, 1.8s exit glow, extended 3.6s FX and pulse vibration,
+4.5 ly hidden course, wrong-address approach banner and relativistic kinetic
+energy text are present in source. Per-feature live hardware function,
+sound/vibration effect, input timing and long-run stability are NOT separately
+documented as PASS. The test result in TEST_REPORT.txt from early R16F8 is a
+historical host log, not a December re-execution.
+
+[CHANGES 2026-12-18] Git tracked source was audited; obsolete tests were
+adjusted to current flash verifier signatures and missing R11 browser HTML
+was made an optional legacy test. Source/text modifications were committed.
+A current physical build, test execution and flash of this new head have not
+been performed in this session.
+
+===============================================================================
+C. CODE / ASSET MAP
+===============================================================================
+firmware/src/main.cpp
+  App startup, M5Unified, tutorial, touch/buttons, camera/render, haptics,
+  engine, warp menu, hidden long warp, arrival and collision/HUD.
+firmware/src/hardware_buttons.cpp
+  Core-0 5ms GPIO2/GPIO1 button sampler; atomic pressed/double-pressed latches.
+firmware/src/fast_sphere_lut.cpp
+  257x257 pre-generated UV table (flash source, not runtime trigonometry).
+firmware/include/astro.hpp
+  Vectors, approximate planets/Moon, gravity, velocity, physics, hidden planet,
+  crash speed and collision sweep. JD_START=2461349.5 (2026-11-05 00:00 UTC).
+firmware/include/voyagers.hpp
+  Approximate 2026-11 Voyager 1/2 snapshots and radial propagation;
+  NOT a precise live NASA Horizons ephemeris.
+firmware/include/warp_arrival.hpp
+  Target standoff, velocity matching, aiming and no-collision positioning.
+firmware/include/warp_timing.hpp
+  Frame-presented warp clock (normal 2400ms; special 3600ms).
+firmware/include/haptics.hpp
+  Warp, long-warp, impact pulse curves. Impact overrides warp.
+firmware/include/thrust_control.hpp
+  Engine power spool/1.10s release tail.
+firmware/include/relativity.hpp
+  Relativistic visual Doppler/aberration calculations.
+firmware/include/ring_geometry.hpp
+  Annular touch throttle mapping.
+firmware/include/button_latch.hpp
+  Button input gating and de-duplication.
+firmware/include/fast_sphere.hpp and fast_sphere_data.hpp
+  Portable UV/table structures, 16-bit shading, pre-generated table reference.
+firmware/include/stars.hpp
+  Star background.
+firmware/include/planet_textures.hpp
+  Embedded RGB565 planet maps (approx. 3.7 MB source text); asset provenance
+  is not fully verified. The header's historic reference to web/assets/*.jpg
+  does NOT mean that web/assets/SOURCES.md is present in this tree.
+firmware/include/tutorial_assets.hpp
+  Embedded JPEG frames for four tutorial pages (approx. 1.26 MB source text).
+  Source image/provenance rights are NOT individually verified.
+firmware/boards/voygerm5-stopwatch.json
+  Self-contained StopWatch board definition.
+firmware/platformio.ini
+  PlatformIO environment m5stack-stopwatch; espressif32@6.12.0, M5Unified
+  0.3.0 / M5GFX 0.3.0, ESP32-S3, qio_opi and BOARD_ID=30.
+firmware/partitions.csv
+  Build-time image layout compatible with the confirmed COM16 3MB OTA slot.
+  DO NOT flash this CSV into an existing watch.
+tools/verify_ota0.py
+  Read-only partition/OTA/APP image and size validator. Supports confirmed
+  single-slot 3MB and older dual-slot layouts, and dynamically selects the
+  only factory APP for factory-only partitions. Fail closed on uncertainty.
+RUN_R16F8_BUILD_FLASH_APP_ONLY_COM16.cmd
+  Windows guarded APP-only flashing, optional COM port argument; despite
+  legacy file name, COM13 and COM16 are not intrinsically trusted/blocked.
+BUILD_R16F8_NO_FLASH.cmd
+  PlatformIO app build only.
+firmware/test/ and tests/
+  C++ host tests, mock API headers, optional legacy R11 browser test and
+  Python flash safety tests (see next section).
+README.md / README.ja.md
+  Public intro, real-watch header photo, WebBurner, controls, story links.
+STORY.md / STORY.ja.md; m5.png / sol.png
+  Fiction and accompanying images.
+docs/images/voygerm5-readme-header.jpg
+  User-approved 1200x675 public header photo; EXIF removed previously.
+THIRD_PARTY_NOTICES.md / LICENSE
+  Asset/dependency notices and original-code MIT terms.
+source/SV_R16F8_WARP_FX_COM16.zip
+  HISTORICAL archive. It is not up-to-date and has a now-removed internal
+  HANDOFF.ja.md. Do NOT use it as the current source of truth.
+TEST_REPORT.txt
+  Contains historical host test output plus explicit later hardware evidence.
+
+External dependencies (not vendored):
+M5Unified 0.3.0 and M5GFX 0.3.0 via firmware/platformio.ini.
+Arduino/ESP32 toolchain via PlatformIO/espressif32@6.12.0.
+No 00_smoke, board.cpp hook, Maple source clone, proprietary upstream simulator
+or runtime network download is required by current firmware build.
+
+===============================================================================
+D. BUILD / TEST / FLASH / HANDOFF COMMANDS
+===============================================================================
+Obtain ALL current code and assets:
+  git clone https://github.com/Layer812/voygerM5.git
+  git -C voygerM5 pull --ff-only
+  OR download https://github.com/Layer812/voygerM5/archive/refs/heads/main.zip
+
+Windows PlatformIO build only (from checkout):
+  BUILD_R16F8_NO_FLASH.cmd
+  OR pio run -d firmware -e m5stack-stopwatch
+
+Host source tests (where a C++11 compiler and Python are available):
+  bash tests/test_host.sh
+  python tests/test_flash_safety.py
+  python tests/test_browser_r11.py   (SKIP if old optional browser fixture absent)
+  No result from these commands is claimed for the December head here.
+
+Windows USER-CONDUCTED guarded APP-only update (real connected device):
+  RUN_R16F8_BUILD_FLASH_APP_ONLY_COM16.cmd COM13
+  OR RUN_R16F8_BUILD_FLASH_APP_ONLY_COM16.cmd COM16
+  Port must match the actual device, not a hard-coded identity.
+  The CMD builds, reads live partitions/OTA/selected current APP header,
+  rejects bad layout/chip/size, then flashes ONLY the selected bootable APP.
+  The same CMD must NOT erase bootloader, partition table, NVS, otadata, storage
+  or an inactive APP. Factory APP may legitimately be at 0x10000 but ONLY
+  if the actual sole factory APP partition is positively identified.
+  Single-slot APP update has no automatic rollback target.
+  If the script rejects the device, STOP and correct the verifier/source
+  using actual evidence; never bypass checks or write to a guessed offset.
+
+No remote tool in this session accessed the actual StopWatch USB device.
+A source commit or successful host build is not a physical flash.
+
+===============================================================================
+E. UI AND GAMEPLAY CONTRACT
+===============================================================================
+User-visible:
+- Tutorial in four pages, touch START, physical buttons for page/START.
+- Normal flight screen: Earth/planets/moon, free manual attitude and throttle.
+- Swipe central area for RCS yaw/pitch; swiping throttle band controls FWD/REV.
+- Right hardware key holds main thrust; without throttle no acceleration.
+- Left key opens/closes target warp menu. Swipe for targets, right key warps.
+- Current NAV_COUNT=12: FREE FLIGHT; planets/Moon; Voyager 1 and 2.
+- Long center touch toggles HUD. The title is voygerM5.
+- Gravity with Leapfrog integration and relativistic speed limit. A timed
+  engine response, smooth 1.10s release tail and 240,000 m/s2 maximum thrust
+  are part of the current design (fictional propulsion).
+- Normal selected-target warp: screen-based ring/star-line/flash progress,
+  2.4 seconds of frame-paced effect, safe stand-off, target velocity matching,
+  brief centering, 1.8s fading arrival light, no permanent label/marker.
+- Running at low FPS must not skip the entire warp visual sequence.
+- Textures use RGB565 and the generated sphere UV LUT; PSRAM sprite preferred,
+  direct LCD fallback if allocation fails. Large fonts remain readable.
+
+UNDOCUMENTED EASTER EGG (do not disclose on public README/marketing):
+- The left key's double press is a 1.125-light-year untargeted jump.
+- Four such jumps cover 4.5 ly in the nose direction. No attitude correction.
+- Starting opposite the Earth-heading axis is deliberately required.
+- A one-degree error causes about 0.079 ly (~5000 AU) lateral miss.
+- The hidden blue-green planet is an Earth-texture recolor at roughly 4.5 ly
+  in the reverse startup direction and is not listed as a warp destination.
+- When closer than 100,000,000 meters: WRONG ADDRESS! banner; flight continues.
+- Special warp has 3.6s visual effect and custom pulsed vibration.
+- Earth impact with large relative velocity displays E=(gamma-1)*m*c^2
+  as TNT equivalent for 65000 kg, e.g. ~1.25 Tt TNT at ~0.85c; ordinary
+  impacts follow existing reset behavior.
+- The connection to the story is intentional. Do not add hint UI by default.
+
+===============================================================================
+F. OUTSTANDING ISSUES / RISKS / NEXT DEVELOPMENT ROADMAP
+===============================================================================
+P0 - PRESERVE THE KNOWN RUNNING BOOT
+  Keep the actual 2026-11-19 user-confirmed display/startup as the protected
+  baseline. Do not replace M5 libraries, board manifest, startup ordering,
+  GPIO controls or USB mode while working on unrelated game changes.
+  Validate with actual hardware only when a meaningful code change needs it.
+
+P0 - ASSET / THIRD-PARTY PUBLICATION PROVENANCE
+  The repository and WebBurner link are public. THIRD_PARTY_NOTICES.md says
+  embedded RGB565 textures have not been individually sourced/rights checked.
+  Identify each planet map and tutorial JPEG original and terms, confirm
+  NASA/JPL source attribution when applicable; replace uncertain media with
+  owned/permitted alternatives. Do not claim all visuals are MIT licensed.
+  Also check the user photo and STORY images' approved publication scope.
+  Keep credits accurate; preserve the appearance when possible.
+
+P1 - REVALIDATE THE LATEST HEAD IN ONE PRACTICAL INTEGRATED SESSION
+  Run the existing host tests + Windows PlatformIO build (not a new benchmark
+  suite). If a real device is already being flashed, confirm boot/tutorial,
+  START, manual touch attitude, FWD/REV ring, right-thrust hold/release,
+  left-key menu, normal warp visual and arrival/heading, HUD toggle and
+  steady repeated drawing. One real-session pass is more valuable than many
+  diagnostic-only flashes. Record exactly what was/wasn't observed.
+
+P1 - VERIFY LONG-WARP INPUT AND FX WITHOUT SPOILING IT
+  Inspect double-press detector vs 450ms menu-toggle window; the first click
+  currently toggles the warp menu and the second may close it/start jump.
+  Under slow planet rendering, an unintended menu flash or ignored click may
+  happen. Make interaction seamless while preserving single-click behavior.
+  Confirm actual 3.6s rendered FX and vibration pulses, no auto-aim, and
+  four 1.125 ly jumps along precise heading. Do not mark PASS from code alone.
+
+P1 - FLASH GUARD REGRESSION FOR MULTIPLE WATCH LAYOUTS
+  The COM16 single-OTA layout is user observed. COM13's real layout remains
+  unknown from logged evidence. Test factory-only and OTA selections on
+  actual watches only when the user needs to flash them. Extend support for
+  a new live partition table only if the APP target/size is unambiguous.
+  Existing guard recognizes known single/dual OTA and a sole factory APP.
+  Strengthen checksum/state/partition-table validation if real discrepancies
+  emerge. Never bypass the fail-closed behavior.
+
+P1 - ACTUAL PERFORMANCE AND DMA/PSRAM RELIABILITY
+  The source has large embedded assets and a generated UV table. Verify
+  sustained FPS/response and DMA/cache coherency in actual planet scenes,
+  including low-memory direct LCD fallback, if users report regressions.
+  Avoid replacing display startup or reducing UI fonts in pursuit of speed.
+
+P2 - ASTRONOMY / VOYAGER POSITION TRANSPARENCY
+  Voyager 1/2 positions are extrapolated from approximate snapshots near
+  early Nov 2026. Do not present them as exact real-time Horizons tracking.
+  Consider optional updated ephemeris or a dated data snapshot, but preserve
+  deterministic offline behavior and ability to visit both probes.
+  JD_START is fixed; no automatic clock-based ephemeris update today.
+  Never claim this fictional flight model is precise interstellar navigation.
+
+P2 - CODE AND BUILD DISTRIBUTION HOUSEKEEPING
+  The old R16 FIX8 ZIP is outdated. Public README now points to GitHub's
+  latest main source ZIP. Consider retiring/moving historical archives later
+  only with user agreement; do not confuse them with current source.
+  Older comments/test reports and test_host.sh version labels may be stale.
+  The old R11 browser HTML is not in this Git tree; its test is optional and
+  explicitly skipped. Preserve it as history, not as a required firmware
+  dependency. Add/update source inventory when tracked files change.
+  An independent reproducibility check should not depend on a prior local
+  user's PlatformIO cache or unknown original asset folders.
+
+P2 - RELEASE FOLLOW-UP
+  WebBurner sharing URL is supplied, but a matching release-source commit,
+  flashed BIN hash, independent install test and published build metadata
+  have not been established here. Verify against released package only if
+  preparing a new public binary. Avoid outdated version or success claims.
+  Keep two languages in sync and public README spoiler-free.
+
+P3 - OPTIONAL NEW FEATURES (NOT APPROVED IMPLEMENTATIONS)
+  Additional real probes/ephemerides, refined UI, star maps and new hidden
+  worlds are possible future concepts, NOT current commitments. Do not add
+  them or change controls automatically. Ask the user for approval before
+  altering the project's creative vision.
+
+===============================================================================
+G. CHANGE MANAGEMENT FOR FUTURE TOOLS
+===============================================================================
+Every development session:
+1. Pull main without history rewrite; read rule.txt + voyger.txt.
+2. Inspect only affected source and actual relevant tests. Avoid unrelated
+   repo edits, random SDK upgrades, unnecessary backups and diagnostics.
+3. Implement the requested functional changes and perform available real
+   build/source checks. Treat hardware as unverified until the user reports it.
+4. Commit source changes, tests and documentation together as appropriate.
+5. Update this file: date, what changed, commit(s), confirmed evidence,
+   outstanding issues, and the single next development priority.
+6. If source tree membership changed, refresh SOURCE_MANIFEST.txt. If stable
+   development rules must change, first obtain the user's agreement.
+7. Preserve public README story surprise and the unadvertised Easter egg.
+
+BEGIN NEXT SESSION WITH:
+- The latest source in firmware/src/main.cpp, firmware/include/astro.hpp,
+  firmware/include/warp_arrival.hpp, tools/verify_ota0.py and platformio.ini.
+- The P0 asset rights audit and P1 practical functionality/long-warp check.
+- Latest git commit and a precise distinction between tested and untested.
+END OF HANDOFF.
