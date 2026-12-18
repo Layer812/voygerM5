@@ -19,4 +19,10 @@ PASS R16F7 warp arrival: all 9 bodies plus Voyager 1/2 centered, velocity matche
 PASS: 2x force and complete 1.10s release fade
 PASS warp frame pacing: high/low FPS + reset
 PASS: R16F7 syntax, warp arrival camera/velocity, 2x thrust and 1.10s tail, hardware gates, physics
-R16F8 source candidate; host tests PASS; no Windows PlatformIO or device verification.
+R16F8 initial candidate: earlier host results above are historical results and were not rerun for the later 2026-11/12 code changes.
+2026-11-19: User Windows PlatformIO build PASS, firmware image generated; RAM 70,760 bytes (21.6% of 327,680), Flash 2,359,413 bytes (45.6% of 5,177,344 then configured).
+2026-11-19: COM16 live partitions: ota_0 offset 0x20000 size 0x300000, no ota_1, storage offset 0x320000. Guard correctly aborted on outdated 2-slot assumption; source guard and build layout subsequently adapted to actual 3MB single slot.
+2026-11-19: User confirmed voygerM5 boots on real M5Stack StopWatch after guarded APP-only workflow. Photo supplied showing tutorial screen and Earth-flight screen on two watches. This does not by itself prove every input, warp mode, collision/haptic path, or long-duration performance.
+2026-12-18: Full main-tree source audit shows C++ firmware, embedded assets, dedicated board manifest, CMD/Python flash workflow and host test sources tracked. Historical R16F8 source ZIP lacks subsequent changes; use Git main archive for the current complete source.
+2026-12-18: Flash-safety test source updated for current verifier signatures and factory/OTA variants; old R11 browser test marked optional when its prototype HTML is not shipped. Execution of the revised tests/firmware on hardware is still pending.
+
