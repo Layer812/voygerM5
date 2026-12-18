@@ -1,0 +1,89 @@
+voygerM5 GIT SOURCE AND ASSET MANIFEST
+Generated: 2026-12-18 JST
+Repository: Layer812/voygerM5
+Audited main commit: 0a3eb70b48c5dd31db62df44d1efd0b5822cb41c
+Tree status: NOT TRUNCATED
+Tracked blob count (excluding THIS manifest): 60
+Code/config/test/script blob count: 45
+Image asset count: 3
+Total tracked blob bytes (excluding THIS manifest): 13768868
+Code/config/test/script blob bytes: 6315451
+
+This is a complete recursive git-tree inventory at the audited commit.
+All C/C++ firmware, generated lookup tables, embedded assets, test source,
+build rules, board manifests and flash scripts appear as tracked files.
+External pinned toolchains and M5 libraries are downloaded at build time,
+and are NOT vendored; original image source JPGs referenced in historic
+comments are not present as separate source files. The binary data needed
+by current firmware is already embedded in tracked .hpp files.
+
+Historical archive source/SV_R16F8_WARP_FX_COM16.zip is NOT latest.
+Use git clone or GitHub main-branch archive for complete current source:
+https://github.com/Layer812/voygerM5/archive/refs/heads/main.zip
+
+Git blob SHA-1 for each FILE, not commit SHA-1; all sizes are bytes.
+This manifest intentionally excludes itself to avoid self-reference.
+After future additions/deletions, regenerate from the recursive current
+Git tree, and record the new audit commit in voyger.txt.
+
+      BYTES  GIT_BLOB_SHA1                           PATH
+        55  cc805fb01f900a5e8bb22728dea87a76d2b8fdaf  .gitignore
+      1444  60d27d014d5793761ef08f4af568afea233ec776  AGENTS.md
+       322  d64d2564502bb0b954fcd03f5068ad0a05892fba  BUILD_R16F8_NO_FLASH.cmd
+    140028  696ce5f8517bafbf6d732d22cc6dab318c3b4917  docs/images/voygerm5-readme-header.jpg
+      1038  de17335f9920e9a53775975f168bcfe67b224748  firmware/boards/voygerm5-stopwatch.json
+      8695  8a9e8a8eee81b383aa00a8077039b95f8a48f764  firmware/include/astro.hpp
+      1702  407ccd3acae9f32e221ce4985ca4faf2e5888eaa  firmware/include/button_latch.hpp
+       265  0f033c90a2f00f68d21f43bc36035044981d0632  firmware/include/fast_sphere_data.hpp
+      2295  7568321d0884c1e4410aa48bec030cf142632ac0  firmware/include/fast_sphere.hpp
+      1783  a8321fde3bbe4ca452b8203ca42217ec6f1c53ec  firmware/include/haptics.hpp
+       395  bc9264f25961d04fd70444e956f27bfc8fddd3f8  firmware/include/hardware_buttons.hpp
+   3736660  21295b9916675b8053312b58db421d6994ad1468  firmware/include/planet_textures.hpp
+      3288  1206ec21a048efbcca2281fa233f5629c8597610  firmware/include/relativity.hpp
+      1447  06ec2695d97d8503958f30235bb6f1bcc038b5c1  firmware/include/ring_geometry.hpp
+      1505  c22e7dca5028ac049b4d93b6de0c6c60098493cd  firmware/include/stars.hpp
+      3414  fcc817071cc40ffd5687110e35b4bf7bf7c15aa1  firmware/include/thrust_control.hpp
+   1266100  e83238219c8c8ab4334c8038c1cc4684bbcda938  firmware/include/tutorial_assets.hpp
+      1200  64d0eb482957ef72ee5bb19844ca4f1cdb4de72d  firmware/include/voyagers.hpp
+      2605  c5346cd478695a4f38ddf0f1ea153fa86bc50cec  firmware/include/warp_arrival.hpp
+      1082  aaadb329b0aba2237f1682c8d0ec89b72b297779  firmware/include/warp_timing.hpp
+       485  ff04102854456fea86aa74a35442bffd084aa6f1  firmware/partitions.csv
+       958  38b59f756feed3ca942acac27a8803c7348dc4ce  firmware/platformio.ini
+   1192265  438691e95147e886a1b4c52824d6f020f7f63e9e  firmware/src/fast_sphere_lut.cpp
+      2265  5c6cf9a04c937b36d54a5ef07aa74d5c93b6685f  firmware/src/hardware_buttons.cpp
+     46356  4c341463c4c0fa89bdf0d94d10502cdbe6270b68  firmware/src/main.cpp
+      1630  9274fe7e2c0382f1d5db1eeef6b61120d517ba8b  firmware/test/fast_sphere_test.cpp
+      1331  318ead4a014d5a5e26e4b637895e9599a6a0e1d2  firmware/test/gravity_test.cpp
+      1603  66ce40c39e0ae83ce1fad018b49ca667fc7ef5be  firmware/test/host_test.cpp
+      1222  58ba2e09fca4c0ed31e6677a26db7f7fb405e72e  firmware/test/r15_color_throttle_test.cpp
+       991  6a4106115561ada7159a5322c9feeb2942f50860  firmware/test/relativity_test.cpp
+      1579  2b197a6e3b7f63d32ff1959bf088feb6adab93c4  firmware/test/sphere_benchmark.cpp
+      3307  ea4b5b2d456b41bfe0823e561d5d76f009f7b19b  firmware/test/thrust_test.cpp
+      2327  91904e0c129df30346d202d22601e23cdc8dc309  firmware/test/warp_arrival_test.cpp
+      1065  7e7efd8cbee06a284a811bf5a7beee51ed7db653  LICENSE
+   3608435  6ae540292e998896f23a613d30c6b0c69c90b723  m5.png
+      3127  4b02a9f8eca21a9ee03857f62dc1c4196711dd21  README.ja.md
+      2701  5f9d305e6a917400030949261e696b07ba463fe2  README.md
+      6581  fc632887fa562ae438d006f0ae0398c0118d602f  rule.txt
+      3513  b266d8d80a5f953142986d24b7e16071766d334f  RUN_R16F8_BUILD_FLASH_APP_ONLY_COM16.cmd
+   2609386  d10f0f676c7a8e8b842514ba673d4f2dd6febe9d  sol.png
+   1049754  3b5387cdb630af40fdb420ddb337816407046857  source/SV_R16F8_WARP_FX_COM16.zip
+      4376  6082db99ba1039634ae0915a409feb1939ca2aac  STORY.ja.md
+      3702  d0f9b3c3e0d3ae7cbc77c563ed3c58b4f0789d42  STORY.md
+      2690  30f718b9cf8ac6b7f407c5038395181b3faaf128  TEST_REPORT.txt
+       740  676ced661c4628d74f4ae89e93df2fc173ae4051  tests/button_gate_test.cpp
+       380  be67c8b94c3ae9bf4658ae5a6504256a3f1f05dd  tests/button_test.cpp
+        67  feab669db71d522d883fdc3fd9fa19d6dd2ec203  tests/host_mock/Arduino.h
+       157  e23171000945b2fe304e65384d80dd9bd43418fd  tests/host_mock/esp_heap_caps.h
+      1292  1aa46e9fec5c9dae8407618d143dcfa8cd68743f  tests/host_mock/M5GFX.h
+      1276  18f74393627a726c8423d99f393180bc055e5bfc  tests/host_mock/M5Unified.h
+        61  64552965eab16d29d2a277f925a0bba925d50e0e  tests/host_mock/pgmspace.h
+      1325  235583702271cc008a837a5f339c560a7becd01b  tests/ring_test.cpp
+      2765  5c0540f4e5c67c1ef6b8c1cd48f1eb90470a6d41  tests/test_browser_r11.py
+      3163  a6de83c8afdb7c3c2714250090237c5527559fbd  tests/test_flash_safety.py
+       853  ac6a5e8f9bd0efdb50fbbc0923f6f97c01b3706b  tests/test_host.sh
+       843  31f124cf0bddff1183dcf4612148a936a1731d4a  tests/test_release_tail.cpp
+       574  2e6d3256ca16139db37e48941aaf1503823d3938  tests/test_warp_fx_timing.cpp
+       929  e59cd881feda192198ecb0a477956341e6329e77  THIRD_PARTY_NOTICES.md
+      8327  4d6a8d02493862882c2220884d475e401178b5d2  tools/verify_ota0.py
+     19144  0295feabedf07ef468458dc29afde94629d87555  voyger.txt
