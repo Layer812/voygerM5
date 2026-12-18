@@ -37,4 +37,4 @@ In November 2026, a mysteriously Doppler-shifted transmission arrived from the d
 ## Source code / ソース
 
 - [Browse firmware source](firmware/src/main.cpp) / [ワープ表示タイミング](firmware/include/warp_timing.hpp)
-- [Download full R16 FIX8 source archive](source/SV_R16F8_WARP_FX_COM16.zip)
+- [Download the complete current source tree](https://github.com/Layer812/voygerM5/archive/refs/heads/main.zip)
