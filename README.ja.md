@@ -40,4 +40,4 @@ APP-ONLY書き込み（COMポートを引数指定）：`RUN_R16F8_BUILD_FLASH_A
 ## Source code / ソース
 
 - [Browse firmware source](firmware/src/main.cpp) / [ワープ表示タイミング](firmware/include/warp_timing.hpp)
-- [Download full R16 FIX8 source archive](source/SV_R16F8_WARP_FX_COM16.zip)
+- [最新版の全ソースをダウンロード](https://github.com/Layer812/voygerM5/archive/refs/heads/main.zip)
