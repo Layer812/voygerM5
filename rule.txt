@@ -1,0 +1,103 @@
+voygerM5 DEVELOPMENT RULES R1.0
+Updated: 2026-12-18 (JST)
+Repository: https://github.com/Layer812/voygerM5
+Branch: main
+Scope: all future updates to this independent M5Stack StopWatch application.
+Companion mutable status/roadmap: voyger.txt
+Source inventory: SOURCE_MANIFEST.txt
+
+[0] READ FIRST
+- Read rule.txt, voyger.txt and SOURCE_MANIFEST.txt at the start of every development handoff.
+- The real, latest firmware source of truth is the tracked main branch, not the
+  historical source/SV_R16F8_WARP_FX_COM16.zip.
+- Work only in Layer812/voygerM5 unless the user explicitly authorizes another repo.
+- A historical result or assistant proposal is not an actual hardware pass.
+- Keep every change reproducible by another tool, and update voyger.txt at the end.
+
+[1] HARDWARE / BUILD BASELINE
+- M5Stack StopWatch / ESP32-S3R8 / Flash 16MB / OPI PSRAM 8MB / BOARD_ID=30.
+- Windows 11, PlatformIO, espressif32@6.12.0, Arduino framework.
+- M5Unified 0.3.0 AND M5GFX 0.3.0 must stay pinned together.
+- The common StopWatch development standard R1 takes priority over project
+  shortcuts. M5PM1 1.0.7 and M5IOE1 1.0.9 are common-family reference versions,
+  but are not direct dependencies in current firmware/platformio.ini.
+- Use firmware/boards/voygerm5-stopwatch.json and firmware/platformio.ini.
+- The legacy generic esp32s3box and Maple sample 00_smoke/board.cpp boot hooks
+  are NOT part of the build. Do not reintroduce them.
+- setup() directly configures M5Unified, calls M5.begin(cfg) exactly ONCE,
+  checks StopWatch board/display, renders a direct first LCD frame, then allocates
+  the optional PSRAM sprite. Do not independently power/reset the AMOLED.
+- Never control GPIO46, the AMOLED power or reset signals outside M5Unified.
+- Follow existing DMA/cache synchronization, touch/rotation, button and PSRAM
+  handling. Do not replace the working screen-start sequence speculatively.
+- M5.update() is invoked once per Arduino loop (not from the other core).
+  M5.BtnA/BtnB and M5.Touch remain authoritative UI inputs.
+- Core-0 raw button task is supplemental for short presses during slow drawing.
+  GPIO2=left/A, GPIO1=right/B; preserve debounce and no duplicate actions.
+- Preserve readable UI font sizes; do not change to tiny minimum fonts.
+
+[2] FLASH SAFETY - NON-NEGOTIABLE
+- Normal firmware updates are APP-ONLY. Do not erase flash or write bootloader,
+  partition table, otadata, NVS, filesystem, storage, or an inactive APP slot.
+- No guessed generic offset such as 0x10000. COM-port names identify ports,
+  not devices, APP types or memory layouts; COM13 and COM16 are both allowed.
+- First read live partition table, relevant OTA selection if applicable,
+  selected APP header and firmware image size/chip ID.
+- Factory-only: choose the sole APP type=0/subtype=0 and check its actual offset.
+- OTA: verify next boot slot using valid OTA data. Unknown/multiple/misaligned
+  layout or ambiguous boot target -> STOP without any flash write.
+- Single-slot OTA has no rollback target; do not misrepresent safety as backup.
+- Current tools/verify_ota0.py and the guarded CMD enforce the approved logic.
+  Improvements must preserve or strengthen fail-closed behavior.
+- The user's actual 2026-11-19 COM16 layout was ota_0 0x20000/0x300000,
+  no ota_1, storage 0x320000. This is NOT a universal layout.
+- Default development should build/source-test only. A separate physical flash
+  requires user-directed action on the device; never claim it happened remotely.
+- Avoid unwanted automatic user resets or destructive diagnostic operations.
+- Do not force backups, standalone diagnostic runs, or needless repeated checks.
+
+[3] APPLICATION BEHAVIOR TO PRESERVE
+- Keep the unique spelling voygerM5; do not silently rename to VoyagerM5.
+- Main goal: manually explore the solar system and meet Voyager 1/2 on the watch.
+- Retain touch RCS, edge-ring throttle FWD/REV, right thrust, left warp-menu,
+  HUD toggle, gravity, relativistic speed model, textured planets, tutorial,
+  warp visual/audio-haptic sequence and safe impact reset.
+- Normal warp remains selected destinations, 2.4s visible frame-paced effect
+  and 1.8s arrival glow; extended jump remains 3.6s plus haptic pulses.
+- STORY.ja.md and STORY.md are fiction. Preserve the humorous ending.
+- Preserve the secret long-range mechanic and unlisted planet in code only.
+  Do NOT document the double-click secret, hidden destination, or story punchline
+  in the public README or installer description without express user approval.
+- Keep exact long-warp heading without automatic correction; the difficulty and
+  non-listed world are intentional.
+- Keep the existing user's experience: minimal interruptions, integrated
+  implementation instead of repeated diagnostics, large readable text.
+- Do not silently alter game rules, physical assumptions or visual design.
+
+[4] ASSETS, DEPENDENCIES, RIGHTS
+- Project original code is under LICENSE (MIT); this does NOT relicense any
+  third-party SDK, data, photos or embedded images.
+- M5Unified and M5GFX are external pinned dependencies, not vendored code.
+- Embedded RGB565 planet textures, tutorial JPEGs, photography, astronomy-data
+  attribution and any sound/vibration-derived assets need provenance review.
+- THIRD_PARTY_NOTICES.md explicitly warns that embedded image provenance has
+  not been fully checked. Never claim redistribution is fully cleared until
+  actual source and permission evidence is recorded.
+- Do not quietly fetch/drop in proprietary imagery or incompatible code.
+- Public README includes an approved photo and WebBurner URL
+  https://burner.m5stack.com/PS3FNX. Do not change the release destination
+  without user instruction.
+
+[5] DEVELOPMENT / HANDOFF DISCIPLINE
+- No force push, history rewrite, unrelated repo edits or silent rule revisions.
+- rule.txt is the stable policy; change it only with user agreement.
+- voyger.txt is the live project memo; record implementation/commits, validated
+  outcomes, unverified features, current defects, priority backlog and next
+  reproducible steps whenever development changes something.
+- SOURCE_MANIFEST.txt enumerates tracked source/assets/tests. Regenerate it
+  when file membership changes; do not pretend an old ZIP is current.
+- Keep public README concise and welcoming; internal logs stay in voyger.txt.
+- When announcing work: differentiate git committed, source-only, build tested,
+  flashed, and user-confirmed running. Do not conflate these.
+- Every new developer/tool should preserve existing hardware success baselines,
+  especially the 2026-11-19 independently booted StopWatch.
